@@ -728,11 +728,12 @@ const VDATA = {"buildings": {"type": "FeatureCollection", "features": [{"type": 
   };
   const map = new maplibregl.Map({
     container: 'vecmap', style: style, bearing: VDATA.bearing,
-    center: [-123.8193, 48.9939], zoom: 15.4, attributionControl: {compact: true}
+    center: [-123.8193, 48.9939], zoom: 15.4, attributionControl: {compact: true}, cooperativeGestures: true
   });
   map.addControl(new maplibregl.NavigationControl({showCompass: false}), 'top-right');
   map.dragRotate.disable();
   if (map.touchZoomRotate) map.touchZoomRotate.disableRotation();
+  if (map.touchPitch) map.touchPitch.disable();
   map.scrollZoom.setWheelZoomRate(1 / 300);
   const MARK = {};
   const CLS = {blue: 'spot vspot spot-blue', store: 'spot vspot spot-store',
