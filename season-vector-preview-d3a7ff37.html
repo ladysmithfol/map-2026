@@ -186,7 +186,8 @@ footer{text-align:center;font-size:12.5px;color:#666;margin-top:6px}
 .installbar button{background:var(--green);color:#fff;border:0;border-radius:20px;padding:9px 18px;font-weight:700;font-size:15px;cursor:pointer;align-self:flex-start}
 .installbar button:hover{background:#86a94a}
 .fbbar{margin:0 0 12px}
-.fbbar a{display:block;background:#1877f2;color:#fff;font-weight:700;font-size:15px;text-align:center;padding:11px 12px;border-radius:8px;text-decoration:none}
+.fbbar a{display:flex;align-items:center;justify-content:center;gap:10px;background:#1877f2;color:#fff;font-weight:700;font-size:15px;text-align:center;padding:11px 12px;border-radius:8px;text-decoration:none}
+.fbbar svg{width:21px;height:21px;fill:#fff;flex:none}
 .fbbar a:hover{background:#1464cc}
 .installhelp{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:200;padding:16px}
 .installhelp.open{display:flex}
@@ -232,11 +233,21 @@ footer{text-align:center;font-size:12.5px;color:#666;margin-top:6px}
 .storedot{flex:none;width:18px;height:18px;border-radius:50%;background:#2F80ED;margin:0 8px}
 .blabel{transform:translate(-50%,calc(-100% - 15px));opacity:0;transition:opacity .15s ease}
 .spot:hover + .blabel, .spot:focus-visible + .blabel, .blabel.lbl-on{opacity:1}
+.popup .badge.blue{background:#EE0000}
+.spot-added::before{background:#EE0000}
+.keyicons{flex:none;display:flex;gap:3px;margin:0 8px}
+.kicon{width:18px;height:18px;border-radius:50%;background-color:#EE0000;background-repeat:no-repeat;background-position:center;background-size:62%}
+.kicon.food{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 18.5c0-4.9 3.8-8.5 8.5-8.5s8.5 3.6 8.5 8.5'/%3E%3Cpath d='M2.5 21h19'/%3E%3Cpath d='M12 10V8.2'/%3E%3Cpath d='M10.9 6h2.2'/%3E%3C/svg%3E")}
+.kicon.coffee{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 8h1a4 4 0 0 1 0 8h-1'/%3E%3Cpath d='M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z'/%3E%3Cpath d='M6 1v3'/%3E%3Cpath d='M10 1v3'/%3E%3Cpath d='M14 1v3'/%3E%3C/svg%3E")}
+.kicon.drink{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5h16l-8 8.5L4 5z'/%3E%3Cpath d='M12 13.5V20'/%3E%3Cpath d='M7.5 20.5h9'/%3E%3C/svg%3E")}
 .spot-transit::before{content:'';position:absolute;left:50%;top:50%;width:3.7cqw;height:3.7cqw;transform:translate(-50%,-50%);border-radius:50%;background-color:#0E5A6D;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 6v6'/%3E%3Cpath d='M15 6v6'/%3E%3Cpath d='M2 12h19.6'/%3E%3Cpath d='M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3'/%3E%3Cpath d='M9 18h5'/%3E%3Cpath d='M5 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0'/%3E%3Cpath d='M14 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center;background-size:62%}
 .badge.transit{background:#0E5A6D;border-radius:10px;width:auto;height:auto;line-height:1;padding:3px 7px}
 .transitdot{flex:none;width:18px;height:18px;border-radius:50%;background:#0E5A6D;margin:0 8px}
 .trow{display:block;padding:5px 2px}
 .trow small{display:block;color:#555}
+.trowbtn{display:block;width:100%;text-align:left;background:none;border:0;font:inherit;color:inherit;cursor:pointer;padding:5px 2px;border-radius:6px}
+.trowbtn small{display:block;color:#555}
+.trowbtn:hover,.trowbtn:focus-visible{background:#EAF3F5}
 .tnote{font-size:12px;color:#555;padding:6px 2px 2px}
 </style>
 
@@ -299,7 +310,7 @@ footer{text-align:center;font-size:12.5px;color:#666;margin-top:6px}
       <a class="jc-btn" href="https://www.ladysmithfol.com/event-information/donations-sponsors/" target="_blank" rel="noopener">See our sponsors</a>
       <div class="jc-note">Want to be part of next year? Sponsors and volunteers welcome.</div>
     </div>
-    <div class="fbbar"><a href="https://www.facebook.com/LadysmithFestivalofLights" target="_blank" rel="noopener">Follow us on Facebook — news, photos &amp; Light Up Night updates</a></div>
+    <div class="fbbar"><a href="https://www.facebook.com/LadysmithFestivalofLights" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg><span>Follow us on Facebook — news, photos &amp; Light Up Night updates</span></a></div>
     <div class="installhelp" id="installhelp" role="dialog" aria-modal="true" aria-labelledby="installhelp-title">
       <div class="card">
         <h3 id="installhelp-title">Install the Light Up Map</h3>
@@ -354,7 +365,7 @@ footer{text-align:center;font-size:12.5px;color:#666;margin-top:6px}
       <h2>Map Key</h2><div class="goldline"></div>
       
       
-      <button type="button" class="keyrow" data-spots="blue:all" aria-label="Food establishments — highlight on map"><span class="bluedot"></span><span>Food establishment that may be open</span></button>
+      <button type="button" class="keyrow" data-spots="blue:all" aria-label="Food establishments — highlight on map"><span class="keyicons"><i class="kicon food"></i><i class="kicon coffee"></i><i class="kicon drink"></i></span><span>Food establishment that may be open</span></button>
       <button type="button" class="keyrow" data-spots="store:all" aria-label="Stores and services — highlight on map"><span class="storedot"></span><span>Stores &amp; services</span></button>
       <button type="button" class="keyrow" data-spots="transit:all" aria-label="Bus stops — highlight on map"><span class="transitdot"></span><span>Bus stops — BC Transit</span></button>
       
@@ -370,8 +381,8 @@ footer{text-align:center;font-size:12.5px;color:#666;margin-top:6px}
     </div>
 <div class="vbanner" style="background:#0E5A6D">TRANSIT — BC TRANSIT</div>
     <div class="panel">
-      <ul class="vlist"><li class="trow"><strong>70 NCX</strong><small>Nanaimo–Cowichan Express · 7 days a week · stops at 1st Ave &amp; Highway 1</small></li><li class="trow"><strong>36</strong><small>Ladysmith–Duncan Express · Mon–Sat · along 1st Ave</small></li><li class="trow"><strong>34</strong><small>Ladysmith–Chemainus · Mon–Sat · along 1st Ave</small></li><li class="trow"><strong>31</strong><small>Alderwood–Ladysmith local loop · Mon–Sat</small></li></ul>
-      <p class="tnote">Tap a bus stop on the map for its stop number and schedule. No Sunday service except Route 70.</p>
+      <ul class="vlist"><li><button type="button" class="trowbtn" data-spots="bus-hwy1" aria-label="Route 70 NCX — show its stop on the map"><strong>70 NCX</strong><small>Nanaimo–Cowichan Express · 7 days a week · stops at 1st Ave &amp; Highway 1</small></button></li><li><button type="button" class="trowbtn" data-spots="bus-warren,bus-kitchener,bus-gatacre-nb,bus-gatacre-sb,bus-roberts" aria-label="Route 36 — show its stops on the map"><strong>36</strong><small>Ladysmith–Duncan Express · Mon–Sat · along 1st Ave</small></button></li><li><button type="button" class="trowbtn" data-spots="bus-warren,bus-kitchener,bus-gatacre-nb,bus-gatacre-sb,bus-roberts" aria-label="Route 34 — show its stops on the map"><strong>34</strong><small>Ladysmith–Chemainus · Mon–Sat · along 1st Ave</small></button></li><li><button type="button" class="trowbtn" data-spots="bus-kitchener,bus-seniors,bus-gatacre-nb" aria-label="Route 31 — show its stops on the map"><strong>31</strong><small>Alderwood–Ladysmith local loop · Mon–Sat</small></button></li></ul>
+      <p class="tnote">Tap a route to highlight its stops on the map, or tap a bus stop for its stop number and schedule. No Sunday service except Route 70.</p>
     </div>
   </div>
 </div>
@@ -542,19 +553,19 @@ document.querySelectorAll('.chipbtn').forEach(btn => btn.addEventListener('click
   if(f === 'info'){ document.querySelectorAll('.spot[data-kind="info"][data-id^="raffle-"]').forEach(s => s.classList.add('match')); document.getElementById('mapbox').scrollIntoView({behavior:'smooth', block:'center'}); }
   if(f === 'highlight'){ document.querySelectorAll('.spot[data-kind="info"][data-id^="hl-"]').forEach(s => s.classList.add('match')); document.getElementById('mapbox').scrollIntoView({behavior:'smooth', block:'center'}); }
   if(f === 'sponsor'){ document.querySelectorAll('.spot[data-kind="info"][data-id^="sp-"]').forEach(s => s.classList.add('match')); document.getElementById('mapbox').scrollIntoView({behavior:'smooth', block:'center'}); }
-  if(f === 'family'){ ['blk-northpole','blk-santa','blk-story'].forEach(id => { const e = document.getElementById(id); if(e) e.classList.add('flash'); }); ['north-pole','santas-house','storyteller'].forEach(id => { const s = document.querySelector('.spot[data-kind="info"][data-id="' + id + '"]'); if(s) s.classList.add('match'); }); }
+  if(f === 'family'){ ['blk-northpole','blk-santa','blk-story'].forEach(id => { const e = document.getElementById(id); if(e) e.classList.add('flash'); }); ['north-pole','santas-house','storyteller'].forEach(id => { const s = document.querySelector('.spot[data-id="' + id + '"]'); if(s) s.classList.add('match'); }); }
   if(f === 'wc'){ flashBlock('blk-toilets'); document.querySelectorAll('.spot[data-kind="info"][data-id^="wc-"]').forEach(s => s.classList.add('match')); }
 }));
 document.querySelectorAll('[data-spots]').forEach(el => el.addEventListener('click', e => {
   e.stopPropagation();
   const ids = (el.dataset.spots || '').split(',').filter(Boolean);
   document.getElementById('mapbox').scrollIntoView({behavior:'smooth', block:'center'});
-  ids.forEach(id => {
+  ids.forEach((id, ix) => {
     if(id === 'blue:all'){ document.querySelectorAll('.spot[data-kind="blue"]').forEach(s => s.classList.add('match')); return; }
     if(id === 'store:all'){ document.querySelectorAll('.spot[data-kind="store"]').forEach(s => s.classList.add('match')); return; }
     if(id === 'transit:all'){ document.querySelectorAll('.spot[data-kind="transit"]').forEach(s => s.classList.add('match')); return; }
-    const s = document.querySelector('.spot[data-kind="info"][data-id="' + id + '"]');
-    if(s){ s.classList.add('match'); s.classList.remove('pulse'); void s.offsetWidth; s.classList.add('pulse'); }
+    const s = document.querySelector('.spot[data-id="' + id + '"]');
+    if(s){ s.classList.add('match'); if(ix === 0 && typeof pulseSpot === 'function'){ pulseSpot(s.dataset.kind, id); } else { s.classList.remove('pulse'); void s.offsetWidth; s.classList.add('pulse'); } }
   });
   setTimeout(() => document.querySelectorAll('.spot.match').forEach(s => s.classList.remove('match')), 4200);
   if(el.dataset.show) showPopup('info', el.dataset.show, el);
