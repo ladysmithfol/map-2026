@@ -307,6 +307,37 @@ footer{text-align:center;font-size:12.5px;color:#666;margin-top:6px}
 .spot-info.spot-gold{background:radial-gradient(circle, rgba(217,164,4,.40) 0 52%, rgba(217,164,4,0) 53%)}
 .vecroot{width:0;height:0}
 </style>
+
+<style>
+.mapfilters{display:flex;flex-wrap:wrap;gap:6px;margin:0;align-items:center}
+/* Sam: no highlight circles — the filter already hides the rest (Dec 4). */
+.spot.match{box-shadow:none}
+.mapfilters button{border:2px solid #1E3A5F;background:#fff;color:#1E3A5F;font:inherit;font-weight:700;font-size:13.5px;padding:6px 13px;border-radius:999px;cursor:pointer}
+.mapfilters button[data-f="food"]{border-color:#EE0000;color:#EE0000}
+.mapfilters button[data-f="shop"]{border-color:#2F80ED;color:#2F80ED}
+.mapfilters button[data-f="svc"]{border-color:#189A2C;color:#189A2C}
+.mapfilters button[data-f="anim"]{border-color:#D9A404;color:#8a6700}
+.mapfilters button[data-f="spon"]{border-color:#B8860B;color:#B8860B}
+.mapfilters button.on[data-f="all"]{background:#1E3A5F;color:#fff}
+.mapfilters button.on[data-f="food"]{background:#EE0000;color:#fff}
+.mapfilters button.on[data-f="shop"]{background:#2F80ED;color:#fff}
+.mapfilters button.on[data-f="svc"]{background:#189A2C;color:#fff}
+.mapfilters button.on[data-f="anim"]{background:#E8A317;color:#1E252D}
+.mapfilters button.on[data-f="spon"]{background:#B8860B;color:#fff}
+.vspot.spot-svc::before{background-color:#189A2C}
+/* Sam's sizing rules (Dec 4): on desktop the map stretches to match the side
+   columns; on mobile it never exceeds the phone's screen height. The static
+   placeholder image used to dictate the box height — take it out of flow. */
+#mapbox img.map{position:absolute;left:0;top:0;width:100%;height:100%}
+.cols{align-items:stretch}
+.mapcol{display:flex;flex-direction:column}
+#mapbox{flex:1 1 auto;min-height:480px}
+@media (max-width:900px){
+  #mapbox{flex:none;min-height:0;height:calc(100vh - 64px);height:calc(100dvh - 64px)}
+}
+.spot-blue.spot-gold::before{background-color:#D9A404}
+.spot-store.spot-gold::before{background-color:#D9A404}
+</style>
 </head>
 <body>
 
@@ -332,22 +363,32 @@ footer{text-align:center;font-size:12.5px;color:#666;margin-top:6px}
     <input type="search" id="mapsearch" placeholder="Search — try coffee, pizza, sushi, bakery…" aria-label="Search the map" autocomplete="off">
     <div class="results" id="searchresults" hidden></div>
   </div>
-  <div class="chips" role="group" aria-label="Filter the map">
-    <button class="chipbtn on" data-filter="all">All</button>
-        <button class="chipbtn" data-filter="blue">Restaurants</button>
-                <button class="chipbtn" data-filter="highlight">Highlights</button>
-    <button class="chipbtn" data-filter="sponsor">Sponsors</button>
-  </div>
+  <div class="mapfilters" id="mapfilters" role="group" aria-label="Show only"><button type="button" data-f="all" class="on">All</button><button type="button" data-f="food">Restaurants</button><button type="button" data-f="shop">Shopping</button><button type="button" data-f="svc">Services</button><button type="button" data-f="anim">Animated Lights</button><button type="button" data-f="spon">Sponsors</button></div>
 </div>
 <div class="cols">
   <div class="leftcol">
+    <div class="keybox" id="blk-key">
+      <h2>Map Key</h2><div class="goldline"></div>
+      
+      <button type="button" class="keyrow" id="wc-keyrow" data-show="sp-washrooms" data-spots="sp-washrooms" aria-label="Public Washrooms — show on map"><span class="chip wc"><svg viewBox="0 0 26 20" width="21" height="16" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="3.2" r="1.7" fill="#fff" stroke="none"/><path d="M6.5 5.4v5.4M3.9 7.8h5.2M6.5 10.8l-1.6 6.2M6.5 10.8l1.6 6.2"/><path d="M12.7 2.6v14.8" stroke-width="1.1" opacity=".65"/><circle cx="18.6" cy="3.2" r="1.7" fill="#fff" stroke="none"/><path d="M16 7.8h5.2M18.6 5.4l-2.2 6.4h4.4l-2.2-6.4z" fill="#fff" stroke="none"/><path d="M17.4 11.8l-.6 5.2M19.8 11.8l.6 5.2"/></svg></span><span>Public Washrooms – sponsored by the Kinsmen Club</span></button>
+      
+      <button type="button" class="keyrow" data-fkey="food" data-spots="blue:all" aria-label="Food establishments — highlight on map"><span class="bluedot" style="background:#EE0000"></span><span>Food establishment that may be open</span></button>
+      <button type="button" class="keyrow" id="keyrow-shop" data-fkey="shop" aria-label="Shopping — show only these on the map"><span class="bluedot"></span><span>Shopping</span></button><button type="button" class="keyrow" id="keyrow-svc" data-fkey="svc" aria-label="Services — show only these on the map"><span class="bluedot" style="background:#189A2C"></span><span>Services</span></button>
+      <button type="button" class="keyrow" data-spots="transit:all" aria-label="Bus stops — highlight on map"><span class="transitdot"></span><span>Bus stops — BC Transit</span></button>
+      
+      
+      
+      
+      <button type="button" class="keyrow" data-fkey="anim" data-show="hl-all" data-spots="hl-ldcu,hl-wild-poppy,hl-coastal-trucking,hl-library,hl-sharkare,hl-aggie-hall" aria-label="Animated Highlights — show on map"><span class="chip hl">★</span><span>Animated Highlights – 6 displays</span></button>
+      <button type="button" class="keyrow" data-fkey="spon" data-show="sp-all" data-spots="st-ldcu,hl-ldcu,hl-coastal-trucking,st-country-grocer,st-pharmasave,st-shar-kare,hl-sharkare,wild-poppy,hl-wild-poppy,cibc-3,pharmasave-s2,st-oconnor,st-islander,st-kinsmen,royal-bank,st-left-coast,st-coastal" aria-label="Festival Sponsors — show on map"><span class="chip sp">◆</span><span>Sponsors</span></button>
+    </div>
     
     <div class="vbanner">RESTAURANTS &amp; CAFÉS</div>
     <div class="panel">
       <ul class="vlist"><li><button class="vrow" data-kind="blue" data-id="cibc-1"><span class="num" style="background-color:#EE0000"></span><span class="vtxt"><strong>Appetit Food for Thought</strong><small>534 1st Ave</small></span></button></li><li><button class="vrow" data-kind="blue" data-id="below-roberts"><span class="num" style="background-color:#EE0000"></span><span class="vtxt"><strong>Barnacle Barney's Fish and Chips</strong><small>341 1st Ave</small></span></button></li><li><button class="vrow" data-kind="blue" data-id="city-hall"><span class="num" style="background-color:#EE0000"></span><span class="vtxt"><strong>Beans and Banter Cafe & Creperie</strong><small>422 Esplanade Ave</small></span></button></li><li><button class="vrow" data-kind="blue" data-id="bayview-brewing"><span class="num" style="background-color:#EE0000"></span><span class="vtxt"><strong>Bayview Brewing Company</strong><small>204 Dogwood Dr</small></span></button><button class="vrow" data-kind="blue" data-id="casa-riva"><span class="num" style="background-color:#EE0000"></span><span class="vtxt"><strong>Casa Riva</strong><small>18 Roberts St</small></span></button></li><li><button class="vrow" data-kind="blue" data-id="dragon-city"><span class="num" style="background-color:#EE0000"></span><span class="vtxt"><strong>Dragon City Restaurant</strong><small>328 Esplanade Ave</small></span></button></li><li><button class="vrow" data-kind="blue" data-id="royal-bank"><span class="num" style="background-color:#EE0000"></span><span class="vtxt"><strong>Fox and Hounds</strong><small>11 High St</small><small class="sptag">★ Friend of the Festival</small></span></button></li><li><button class="vrow" data-kind="blue" data-id="pharmasave-nw"><span class="num" style="background-color:#EE0000"></span><span class="vtxt"><strong>In the Beantime Cafe</strong><small>431 1st Ave</small></span></button></li><li><button class="vrow" data-kind="blue" data-id="cibc-4"><span class="num" style="background-color:#EE0000"></span><span class="vtxt"><strong>Indian Palate Restaurant</strong><small>438 1st Ave</small></span></button></li><li><button class="vrow" data-kind="blue" data-id="jas-cafe"><span class="num" style="background-color:#EE0000"></span><span class="vtxt"><strong>The Jas Cafe</strong><small>440 4th Ave</small></span></button><button class="vrow" data-kind="blue" data-id="kaede-sushi"><span class="num" style="background-color:#EE0000"></span><span class="vtxt"><strong>Kaede Sushi</strong><small>734 Esplanade Ave</small></span></button></li><li><button class="vrow" data-kind="blue" data-id="cibc-3"><span class="num" style="background-color:#EE0000"></span><span class="vtxt"><strong>Old Town Bakery</strong><small>510 1st Ave</small><small class="sptag">★ Friend of the Festival</small></span></button></li><li><button class="vrow" data-kind="blue" data-id="legion"><span class="num" style="background-color:#EE0000"></span><span class="vtxt"><strong>Owl's Nest Bakery Bistro</strong><small>18 High St</small></span></button></li><li><button class="vrow" data-kind="blue" data-id="pharmasave-s2"><span class="num" style="background-color:#EE0000"></span><span class="vtxt"><strong>Roberts Street Pizza</strong><small>20 Roberts St</small><small class="sptag">★ Friend of the Festival</small></span></button></li><li><button class="vrow" data-kind="blue" data-id="spice-hut"><span class="num" style="background-color:#EE0000"></span><span class="vtxt"><strong>Spice Hut Indian Cuisine</strong><small>510 Esplanade Ave</small></span></button></li><li><button class="vrow" data-kind="blue" data-id="sportsman-pub"><span class="num" style="background-color:#EE0000"></span><span class="vtxt"><strong>Sportsman Pub</strong><small>640 1st Ave</small></span></button></li><li><button class="vrow" data-kind="blue" data-id="subway"><span class="num" style="background-color:#EE0000"></span><span class="vtxt"><strong>Subway</strong><small>740B Esplanade Ave</small></span></button></li><li><button class="vrow" data-kind="blue" data-id="sushi-kura"><span class="num" style="background-color:#EE0000"></span><span class="vtxt"><strong>Sushi Kura</strong><small>821 1st Ave</small></span></button></li><li><button class="vrow" data-kind="blue" data-id="cafe-49th"><span class="num" style="background-color:#EE0000"></span><span class="vtxt"><strong>The 49th Cafe</strong><small>1020 1st Ave</small></span></button></li><li><button class="vrow" data-kind="blue" data-id="phoenix"><span class="num" style="background-color:#EE0000"></span><span class="vtxt"><strong>The Phoenix Restaurant</strong><small>112 High St</small></span></button></li><li><button class="vrow" data-kind="blue" data-id="pharmasave-s1"><span class="num" style="background-color:#EE0000"></span><span class="vtxt"><strong>The Shack</strong><small>20 Roberts St</small></span></button></li><li><button class="vrow" data-kind="blue" data-id="tim-hortons"><span class="num" style="background-color:#EE0000"></span><span class="vtxt"><strong>Tim Hortons</strong><small>1115 1st Ave</small></span></button></li><li><button class="vrow" data-kind="blue" data-id="wild-poppy"><span class="num" style="background-color:#EE0000"></span><span class="vtxt"><strong>Wild Poppy Market</strong><small>541 1st Ave</small><small class="sptag">★ Friend of the Festival</small></span></button></li><li><button class="vrow" data-kind="blue" data-id="cibc-2"><span class="num" style="background-color:#EE0000"></span><span class="vtxt"><strong>Zack's Lounge</strong><small>530 1st Ave</small></span></button></li></ul>
     </div>
     <div class="installbar" id="installbar">
-      <div class="itxt"><b>Get the Light Up Map app</b>Install it on your phone — it works offline while you stroll the lights.</div>
+      <div class="itxt"><b>Get the Downtown Map &amp; Guide app</b>Install it on your phone — it works offline while you stroll the lights.</div>
       <button type="button" id="installbtn">Install</button>
     </div>
     <div class="jackpot-live">
@@ -360,7 +401,7 @@ footer{text-align:center;font-size:12.5px;color:#666;margin-top:6px}
     <div class="fbbar"><a href="https://www.facebook.com/LadysmithFestivalofLights" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg><span>Follow us on Facebook — news, photos &amp; Light Up Night updates</span></a></div>
     <div class="installhelp" id="installhelp" role="dialog" aria-modal="true" aria-labelledby="installhelp-title">
       <div class="card">
-        <h3 id="installhelp-title">Install the Light Up Map</h3>
+        <h3 id="installhelp-title">Install the Downtown Map &amp; Guide</h3>
         <p id="installhelp-text"></p>
         <button type="button" class="closebtn" id="installhelp-close">Got it</button>
       </div>
@@ -404,34 +445,24 @@ footer{text-align:center;font-size:12.5px;color:#666;margin-top:6px}
     </div>
   </div>
   <div class="rightcol">
-    
-    
-    
-    
-    <div class="keybox" id="blk-key">
-      <h2>Map Key</h2><div class="goldline"></div>
-      
-      <button type="button" class="keyrow" id="wc-keyrow" data-show="sp-washrooms" data-spots="sp-washrooms" aria-label="Public Washrooms — show on map"><span class="chip wc"><svg viewBox="0 0 26 20" width="21" height="16" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="3.2" r="1.7" fill="#fff" stroke="none"/><path d="M6.5 5.4v5.4M3.9 7.8h5.2M6.5 10.8l-1.6 6.2M6.5 10.8l1.6 6.2"/><path d="M12.7 2.6v14.8" stroke-width="1.1" opacity=".65"/><circle cx="18.6" cy="3.2" r="1.7" fill="#fff" stroke="none"/><path d="M16 7.8h5.2M18.6 5.4l-2.2 6.4h4.4l-2.2-6.4z" fill="#fff" stroke="none"/><path d="M17.4 11.8l-.6 5.2M19.8 11.8l.6 5.2"/></svg></span><span>Public Washrooms – sponsored by the Kinsmen Club</span></button>
-      
-      <button type="button" class="keyrow" data-spots="blue:all" aria-label="Food establishments — highlight on map"><span class="bluedot" style="background:#EE0000"></span><span>Food establishment that may be open</span></button>
-      <button type="button" class="keyrow" data-spots="store:all" aria-label="Stores and services — highlight on map"><span class="storedot"></span><span>Stores &amp; services</span></button>
-      <button type="button" class="keyrow" data-spots="transit:all" aria-label="Bus stops — highlight on map"><span class="transitdot"></span><span>Bus stops — BC Transit</span></button>
-      
-      
-      
-      
-      <button type="button" class="keyrow" data-show="hl-all" data-spots="hl-ldcu,hl-wild-poppy,hl-coastal-trucking,hl-library,hl-sharkare,hl-aggie-hall" aria-label="Animated Highlights — show on map"><span class="chip hl">★</span><span>Animated Highlights – 6 displays</span></button>
-      <button type="button" class="keyrow" data-show="sp-all" data-spots="st-ldcu,hl-ldcu,hl-coastal-trucking,st-country-grocer,st-pharmasave,st-shar-kare,hl-sharkare,wild-poppy,hl-wild-poppy,cibc-3,pharmasave-s2,st-oconnor,st-islander,st-kinsmen,royal-bank,st-left-coast,st-coastal" aria-label="Festival Sponsors — show on map"><span class="chip sp">◆</span><span>Sponsors</span></button>
-    </div>
-<div class="vbanner" style="background:#2F80ED">STORES &amp; SERVICES</div>
-    <div class="panel">
-      <ul class="vlist"><li><button class="vrow" data-kind="store" data-id="st-blooms"><span class="num" style="background-color:#2F80ED"></span><span class="vtxt"><strong>Blooms at the 49th</strong><small>Florist</small></span></button></li><li><button class="vrow" data-kind="store" data-id="st-bouma"><span class="num" style="background-color:#2F80ED"></span><span class="vtxt"><strong>Bouma Meat Market</strong><small>Butcher & meat market</small></span></button></li><li><button class="vrow" data-kind="store" data-id="st-boundless-books"><span class="num" style="background-color:#2F80ED"></span><span class="vtxt"><strong>Boundless Books</strong><small>Bookstore</small></span></button></li><li><button class="vrow" data-kind="store" data-id="st-gas"><span class="num" style="background-color:#2F80ED"></span><span class="vtxt"><strong>Canco Gas + One Stop</strong><small>Gas & convenience</small></span></button></li><li><button class="vrow" data-kind="store" data-id="st-cibc"><span class="num" style="background-color:#2F80ED"></span><span class="vtxt"><strong>CIBC</strong><small>Bank</small></span></button></li><li><button class="vrow" data-kind="store" data-id="st-coastal"><span class="num" style="background-color:#2F80ED"></span><span class="vtxt"><strong>Coastal Trucking</strong><small>Trucking company</small><small class="sptag">★ Sponsor — Platinum</small></span></button></li><li><button class="vrow" data-kind="store" data-id="st-country-grocer"><span class="num" style="background-color:#2F80ED"></span><span class="vtxt"><strong>Country Grocer</strong><small>Grocery store</small><small class="sptag">★ Sponsor — Gold</small></span></button></li><li><button class="vrow" data-kind="store" data-id="st-for-pets-sake"><span class="num" style="background-color:#2F80ED"></span><span class="vtxt"><strong>For Pet’s Sake</strong><small>Pet store</small></span></button></li><li><button class="vrow" data-kind="store" data-id="st-four-one-one"><span class="num" style="background-color:#2F80ED"></span><span class="vtxt"><strong>Four One One Apparel</strong><small>Skate & apparel shop</small></span></button></li><li><button class="vrow" data-kind="store" data-id="st-juniper-sage"><span class="num" style="background-color:#2F80ED"></span><span class="vtxt"><strong>Juniper and Sage</strong><small>Home décor</small></span></button></li><li><button class="vrow" data-kind="store" data-id="st-kinsmen"><span class="num" style="background-color:#2F80ED"></span><span class="vtxt"><strong>Kinsmen Club</strong><small>Kinsmen Club of Ladysmith</small><small class="sptag">★ Sponsor — Platinum</small></span></button></li><li><button class="vrow" data-kind="store" data-id="st-ldcu"><span class="num" style="background-color:#2F80ED"></span><span class="vtxt"><strong>Ladysmith & District Credit Union</strong><small>Credit union</small><small class="sptag">★ Sponsor — Diamond</small></span></button></li><li><button class="vrow" data-kind="store" data-id="st-chamber"><span class="num" style="background-color:#2F80ED"></span><span class="vtxt"><strong>Ladysmith Chamber of Commerce</strong><small>Chamber of Commerce office</small></span></button></li><li><button class="vrow" data-kind="store" data-id="st-health-food"><span class="num" style="background-color:#2F80ED"></span><span class="vtxt"><strong>Ladysmith Health Food Store</strong><small>Health food store</small></span></button></li><li><button class="vrow" data-kind="store" data-id="st-whole-health"><span class="num" style="background-color:#2F80ED"></span><span class="vtxt"><strong>Ladysmith Wholehealth Pharmacy & More</strong><small>Pharmacy</small></span></button></li><li><button class="vrow" data-kind="store" data-id="st-left-coast"><span class="num" style="background-color:#2F80ED"></span><span class="vtxt"><strong>Left Coast Fashions</strong><small>Clothing store</small><small class="sptag">★ Friend of the Festival</small></span></button></li><li><button class="vrow" data-kind="store" data-id="st-otters-den"><span class="num" style="background-color:#2F80ED"></span><span class="vtxt"><strong>Little Otters Den</strong><small>Toy store</small></span></button></li><li><button class="vrow" data-kind="store" data-id="st-pharmasave"><span class="num" style="background-color:#2F80ED"></span><span class="vtxt"><strong>Pharmasave</strong><small>Pharmacy</small><small class="sptag">★ Sponsor — Silver</small></span></button></li><li><button class="vrow" data-kind="store" data-id="st-antique-mall"><span class="num" style="background-color:#2F80ED"></span><span class="vtxt"><strong>Post Office Antique Mall</strong><small>Antique mall</small></span></button></li><li><button class="vrow" data-kind="store" data-id="st-oconnor"><span class="num" style="background-color:#2F80ED"></span><span class="vtxt"><strong>Robson O’Connor</strong><small>Law office</small><small class="sptag">★ Sponsor — Silver</small></span></button></li><li><button class="vrow" data-kind="store" data-id="st-royal-bank"><span class="num" style="background-color:#2F80ED"></span><span class="vtxt"><strong>Royal Bank</strong><small>Bank</small></span></button></li><li><button class="vrow" data-kind="store" data-id="st-shar-kare"><span class="num" style="background-color:#2F80ED"></span><span class="vtxt"><strong>Shar-Kare</strong><small>Feed & pet supply</small><small class="sptag">★ Sponsor — Bronze</small></span></button></li><li><button class="vrow" data-kind="store" data-id="st-shell"><span class="num" style="background-color:#2F80ED"></span><span class="vtxt"><strong>Shell</strong><small>Gas station</small></span></button></li><li><button class="vrow" data-kind="store" data-id="st-temperance"><span class="num" style="background-color:#2F80ED"></span><span class="vtxt"><strong>Temperance Hotel</strong><small>Heritage hotel</small></span></button></li><li><button class="vrow" data-kind="store" data-id="st-islander"><span class="num" style="background-color:#2F80ED"></span><span class="vtxt"><strong>The Islander</strong><small>Historic hotel, reopening</small><small class="sptag">★ Sponsor — Silver</small></span></button></li><li><button class="vrow" data-kind="store" data-id="st-worldly-gourmet"><span class="num" style="background-color:#2F80ED"></span><span class="vtxt"><strong>The Worldly Gourmet Kitchen</strong><small>Gourmet food shop</small></span></button></li><li><button class="vrow" data-kind="store" data-id="st-thrift-store"><span class="num" style="background-color:#2F80ED"></span><span class="vtxt"><strong>Thrift Store</strong><small>Thrift shop</small></span></button></li><li><button class="vrow" data-kind="store" data-id="st-top-drawer"><span class="num" style="background-color:#2F80ED"></span><span class="vtxt"><strong>Top Drawer Boutique</strong><small>Clothing boutique</small></span></button></li><li><button class="vrow" data-kind="store" data-id="st-white-space"><span class="num" style="background-color:#2F80ED"></span><span class="vtxt"><strong>White Space Living</strong><small>Gift shop</small></span></button></li><li><button class="vrow" data-kind="store" data-id="st-wilson-co"><span class="num" style="background-color:#2F80ED"></span><span class="vtxt"><strong>Wilson & Co Gallery and Studio</strong><small>Gallery & studio</small></span></button></li></ul>
-    </div>
-<div class="vbanner" style="background:#0E5A6D">TRANSIT — BC TRANSIT</div>
+    <div class="vbanner" style="background:#0E5A6D">TRANSIT — BC TRANSIT</div>
     <div class="panel">
       <ul class="vlist"><li><button type="button" class="trowbtn" data-spots="bus-hwy1" aria-label="Route 70 NCX — show its stop on the map"><strong>70 NCX</strong><small>Nanaimo–Cowichan Express · 7 days a week · stops at 1st Ave &amp; Highway 1</small></button></li><li><button type="button" class="trowbtn" data-spots="bus-warren,bus-kitchener,bus-gatacre-nb,bus-gatacre-sb,bus-roberts" aria-label="Route 36 — show its stops on the map"><strong>36</strong><small>Ladysmith–Duncan Express · Mon–Sat · along 1st Ave</small></button></li><li><button type="button" class="trowbtn" data-spots="bus-warren,bus-kitchener,bus-gatacre-nb,bus-gatacre-sb,bus-roberts" aria-label="Route 34 — show its stops on the map"><strong>34</strong><small>Ladysmith–Chemainus · Mon–Sat · along 1st Ave</small></button></li><li><button type="button" class="trowbtn" data-spots="bus-kitchener,bus-seniors,bus-gatacre-nb" aria-label="Route 31 — show its stops on the map"><strong>31</strong><small>Alderwood–Ladysmith local loop · Mon–Sat</small></button></li></ul>
       <p class="tnote">Tap a route to highlight its stops on the map, or tap a bus stop for its stop number and schedule. No Sunday service except Route 70.</p>
     </div>
+    
+    
+    
+    
+    
+<div class="vbanner" style="background:#2F80ED">SHOPPING</div>
+    <div class="panel">
+      <ul class="vlist"><li><button class="vrow" data-kind="store" data-id="st-blooms"><span class="num" style="background-color:#2F80ED"></span><span class="vtxt"><strong>Blooms at the 49th</strong><small>Florist</small></span></button></li><li><button class="vrow" data-kind="store" data-id="st-bouma"><span class="num" style="background-color:#2F80ED"></span><span class="vtxt"><strong>Bouma Meat Market</strong><small>Butcher & meat market</small></span></button></li><li><button class="vrow" data-kind="store" data-id="st-boundless-books"><span class="num" style="background-color:#2F80ED"></span><span class="vtxt"><strong>Boundless Books</strong><small>Bookstore</small></span></button></li><li><button class="vrow" data-kind="store" data-id="st-country-grocer"><span class="num" style="background-color:#2F80ED"></span><span class="vtxt"><strong>Country Grocer</strong><small>Grocery store</small><small class="sptag">★ Sponsor — Gold</small></span></button></li><li><button class="vrow" data-kind="store" data-id="st-for-pets-sake"><span class="num" style="background-color:#2F80ED"></span><span class="vtxt"><strong>For Pet’s Sake</strong><small>Pet store</small></span></button></li><li><button class="vrow" data-kind="store" data-id="st-four-one-one"><span class="num" style="background-color:#2F80ED"></span><span class="vtxt"><strong>Four One One Apparel</strong><small>Skate & apparel shop</small></span></button></li><li><button class="vrow" data-kind="store" data-id="st-juniper-sage"><span class="num" style="background-color:#2F80ED"></span><span class="vtxt"><strong>Juniper and Sage</strong><small>Home décor</small></span></button></li><li><button class="vrow" data-kind="store" data-id="st-health-food"><span class="num" style="background-color:#2F80ED"></span><span class="vtxt"><strong>Ladysmith Health Food Store</strong><small>Health food store</small></span></button></li><li><button class="vrow" data-kind="store" data-id="st-left-coast"><span class="num" style="background-color:#2F80ED"></span><span class="vtxt"><strong>Left Coast Fashions</strong><small>Clothing store</small><small class="sptag">★ Friend of the Festival</small></span></button></li><li><button class="vrow" data-kind="store" data-id="st-otters-den"><span class="num" style="background-color:#2F80ED"></span><span class="vtxt"><strong>Little Otters Den</strong><small>Toy store</small></span></button></li><li><button class="vrow" data-kind="store" data-id="st-antique-mall"><span class="num" style="background-color:#2F80ED"></span><span class="vtxt"><strong>Post Office Antique Mall</strong><small>Antique mall</small></span></button></li><li><button class="vrow" data-kind="store" data-id="st-shar-kare"><span class="num" style="background-color:#2F80ED"></span><span class="vtxt"><strong>Shar-Kare</strong><small>Feed & pet supply</small><small class="sptag">★ Sponsor — Bronze</small></span></button></li><li><button class="vrow" data-kind="store" data-id="st-worldly-gourmet"><span class="num" style="background-color:#2F80ED"></span><span class="vtxt"><strong>The Worldly Gourmet Kitchen</strong><small>Gourmet food shop</small></span></button></li><li><button class="vrow" data-kind="store" data-id="st-thrift-store"><span class="num" style="background-color:#2F80ED"></span><span class="vtxt"><strong>Thrift Store</strong><small>Thrift shop</small></span></button></li><li><button class="vrow" data-kind="store" data-id="st-top-drawer"><span class="num" style="background-color:#2F80ED"></span><span class="vtxt"><strong>Top Drawer Boutique</strong><small>Clothing boutique</small></span></button></li><li><button class="vrow" data-kind="store" data-id="st-white-space"><span class="num" style="background-color:#2F80ED"></span><span class="vtxt"><strong>White Space Living</strong><small>Gift shop</small></span></button></li><li><button class="vrow" data-kind="store" data-id="st-wilson-co"><span class="num" style="background-color:#2F80ED"></span><span class="vtxt"><strong>Wilson & Co Gallery and Studio</strong><small>Gallery & studio</small></span></button></li></ul>
+    </div>
+    <div class="vbanner" style="background:#189A2C">SERVICES</div>
+    <div class="panel">
+      <ul class="vlist"><li><button class="vrow" data-kind="store" data-id="st-ldcu"><span class="num" style="background-color:#189A2C"></span><span class="vtxt"><strong>Ladysmith & District Credit Union</strong><small>Credit union</small><small class="sptag">★ Sponsor — Diamond</small></span></button></li><li><button class="vrow" data-kind="store" data-id="st-cibc"><span class="num" style="background-color:#189A2C"></span><span class="vtxt"><strong>CIBC</strong><small>Bank</small></span></button></li><li><button class="vrow" data-kind="store" data-id="st-pharmasave"><span class="num" style="background-color:#189A2C"></span><span class="vtxt"><strong>Pharmasave</strong><small>Pharmacy</small><small class="sptag">★ Sponsor — Silver</small></span></button></li><li><button class="vrow" data-kind="store" data-id="st-whole-health"><span class="num" style="background-color:#189A2C"></span><span class="vtxt"><strong>Ladysmith Wholehealth Pharmacy & More</strong><small>Pharmacy</small></span></button></li><li><button class="vrow" data-kind="store" data-id="st-shell"><span class="num" style="background-color:#189A2C"></span><span class="vtxt"><strong>Shell</strong><small>Gas station</small></span></button></li><li><button class="vrow" data-kind="store" data-id="st-gas"><span class="num" style="background-color:#189A2C"></span><span class="vtxt"><strong>Canco Gas + One Stop</strong><small>Gas & convenience</small></span></button></li><li><button class="vrow" data-kind="store" data-id="st-kinsmen"><span class="num" style="background-color:#189A2C"></span><span class="vtxt"><strong>Kinsmen Club</strong><small>Kinsmen Club of Ladysmith</small><small class="sptag">★ Sponsor — Platinum</small></span></button></li><li><button class="vrow" data-kind="store" data-id="st-coastal"><span class="num" style="background-color:#189A2C"></span><span class="vtxt"><strong>Coastal Trucking</strong><small>Trucking company</small><small class="sptag">★ Sponsor — Platinum</small></span></button></li><li><button class="vrow" data-kind="store" data-id="st-chamber"><span class="num" style="background-color:#189A2C"></span><span class="vtxt"><strong>Ladysmith Chamber of Commerce</strong><small>Chamber of Commerce office</small></span></button></li><li><button class="vrow" data-kind="store" data-id="st-oconnor"><span class="num" style="background-color:#189A2C"></span><span class="vtxt"><strong>Robson O’Connor</strong><small>Law office</small><small class="sptag">★ Sponsor — Silver</small></span></button></li><li><button class="vrow" data-kind="store" data-id="st-temperance"><span class="num" style="background-color:#189A2C"></span><span class="vtxt"><strong>Temperance Hotel</strong><small>Heritage hotel</small></span></button></li><li><button class="vrow" data-kind="store" data-id="st-islander"><span class="num" style="background-color:#189A2C"></span><span class="vtxt"><strong>The Islander</strong><small>Historic hotel, reopening</small><small class="sptag">★ Sponsor — Silver</small></span></button></li><li><button class="vrow" data-kind="store" data-id="st-royal-bank"><span class="num" style="background-color:#189A2C"></span><span class="vtxt"><strong>Royal Bank</strong><small>Bank</small></span></button></li></ul></div>
+
   </div>
 </div>
 <a class="sponsor-teaser" href="https://www.ladysmithfol.com/event-information/donations-sponsors/sponsor2026/" target="_blank" rel="noopener"><span class="st1">Want to be on the map next year?</span><span class="st2">Click here to become a Festival sponsor &rarr;</span></a>
@@ -824,6 +855,50 @@ const VDATA = {"buildings": {"type": "FeatureCollection", "features": [{"type": 
   const wcKey = document.getElementById('wc-keyrow');
   if (wcKey) wcKey.addEventListener('click', () => pulseSpot('info', 'sp-washrooms'));
   window.__vecmap = map;
+})();
+</script>
+
+<script>
+(function(){
+  const FOOD = ["cibc-1", "below-roberts", "city-hall", "bayview-brewing", "casa-riva", "dragon-city", "royal-bank", "pharmasave-nw", "cibc-4", "jas-cafe", "kaede-sushi", "cibc-3", "legion", "pharmasave-s2", "spice-hut", "sportsman-pub", "subway", "sushi-kura", "cafe-49th", "phoenix", "pharmasave-s1", "tim-hortons", "wild-poppy", "cibc-2"], GOLD = ["st-ldcu", "hl-ldcu", "hl-coastal-trucking", "st-kinsmen", "st-coastal", "sp-washrooms", "st-country-grocer", "st-pharmasave", "st-oconnor", "st-islander", "st-shar-kare", "hl-sharkare", "wild-poppy", "hl-wild-poppy", "cibc-3", "pharmasave-s2", "royal-bank", "st-left-coast"];
+  const SVC = new Set(["st-ldcu", "st-cibc", "st-pharmasave", "st-whole-health", "st-shell", "st-gas", "st-kinsmen", "st-coastal", "st-chamber", "st-oconnor", "st-temperance", "st-islander", "st-royal-bank"]);
+  function inGroup(f, kind, id){
+    if (f === 'all') return true;
+    if (f === 'food') return kind === 'blue' && FOOD.includes(id);
+    if (f === 'shop') return kind === 'store' && !SVC.has(id);
+    if (f === 'svc') return SVC.has(id);
+    if (f === 'anim') return id.startsWith('hl-');
+    if (f === 'spon') return GOLD.includes(id);
+    return true;
+  }
+  function applyFilter(f){
+    window.__mapFilter = f;
+    document.querySelectorAll('#mapfilters button').forEach(b => b.classList.toggle('on', b.dataset.f === f));
+    document.querySelectorAll('.vspot').forEach(el => {
+      el.style.display = inGroup(f, el.dataset.kind, el.dataset.id) ? '' : 'none';
+    });
+  }
+  window.__applyMapFilter = applyFilter;
+  document.querySelectorAll('.vspot').forEach(el => { if (SVC.has(el.dataset.id)) el.classList.add('spot-svc'); });
+  document.querySelectorAll('#mapfilters button').forEach(b =>
+    b.addEventListener('click', () => applyFilter(b.dataset.f)));
+  // Sam's crop (Dec 4): open framed on the downtown corridor — the empty
+  // residential grid to the west is out of the opening view — and fence
+  // panning/zooming to roughly the festival area (Kinsmen's pin stays
+  // reachable at the west fence).
+  (function cropWhenReady(){
+    const m = window.__vecmap;
+    if (!m) { setTimeout(cropWhenReady, 250); return; }
+    m.setMaxBounds([[-123.8365, 48.9868], [-123.8075, 49.0022]]);
+    m.fitBounds([[-123.8262, 48.9882], [-123.8112, 49.0000]], {padding: 8, animate: false});
+  })();
+  // Sam's rule: picking a place from a list, the Map Key or search first
+  // resets the filter to All, then the page's own fly-to/popup runs.
+  document.addEventListener('click', e => {
+    const kr = e.target.closest('[data-fkey]');
+    if (kr) { applyFilter(kr.dataset.fkey); e.stopPropagation(); return; }
+    if (e.target.closest('.vrow, .keyrow, .info-block, #searchresults button')) applyFilter('all');
+  }, true);
 })();
 </script>
 </body>
