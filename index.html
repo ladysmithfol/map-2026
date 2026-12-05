@@ -897,7 +897,7 @@ const VDATA = {"buildings": {"type": "FeatureCollection", "features": [{"type": 
   document.addEventListener('click', e => {
     const kr = e.target.closest('[data-fkey]');
     if (kr) { applyFilter(kr.dataset.fkey); e.stopPropagation(); return; }
-    if (e.target.closest('.vrow, .keyrow, .info-block, #searchresults button')) applyFilter('all');
+    if (e.target.closest('.vrow, .keyrow, .trowbtn, .info-block, #searchresults button')) applyFilter('all');
   }, true);
 })();
 </script>
