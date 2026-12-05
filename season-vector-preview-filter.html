@@ -347,15 +347,15 @@ footer{text-align:center;font-size:12.5px;color:#666;margin-top:6px}
       
       <button type="button" class="keyrow" id="wc-keyrow" data-show="sp-washrooms" data-spots="sp-washrooms" aria-label="Public Washrooms — show on map"><span class="chip wc"><svg viewBox="0 0 26 20" width="21" height="16" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="3.2" r="1.7" fill="#fff" stroke="none"/><path d="M6.5 5.4v5.4M3.9 7.8h5.2M6.5 10.8l-1.6 6.2M6.5 10.8l1.6 6.2"/><path d="M12.7 2.6v14.8" stroke-width="1.1" opacity=".65"/><circle cx="18.6" cy="3.2" r="1.7" fill="#fff" stroke="none"/><path d="M16 7.8h5.2M18.6 5.4l-2.2 6.4h4.4l-2.2-6.4z" fill="#fff" stroke="none"/><path d="M17.4 11.8l-.6 5.2M19.8 11.8l.6 5.2"/></svg></span><span>Public Washrooms – sponsored by the Kinsmen Club</span></button>
       
-      <button type="button" class="keyrow" data-spots="blue:all" aria-label="Food establishments — highlight on map"><span class="bluedot" style="background:#EE0000"></span><span>Food establishment that may be open</span></button>
-      <button type="button" class="keyrow" id="keyrow-shop" aria-label="Shopping — highlight on map"><span class="bluedot"></span><span>Shopping</span></button><button type="button" class="keyrow" id="keyrow-svc" aria-label="Services — highlight on map"><span class="bluedot" style="background:#189A2C"></span><span>Services</span></button>
+      <button type="button" class="keyrow" data-fkey="food" data-spots="blue:all" aria-label="Food establishments — highlight on map"><span class="bluedot" style="background:#EE0000"></span><span>Food establishment that may be open</span></button>
+      <button type="button" class="keyrow" id="keyrow-shop" data-fkey="shop" aria-label="Shopping — show only these on the map"><span class="bluedot"></span><span>Shopping</span></button><button type="button" class="keyrow" id="keyrow-svc" data-fkey="svc" aria-label="Services — show only these on the map"><span class="bluedot" style="background:#189A2C"></span><span>Services</span></button>
       <button type="button" class="keyrow" data-spots="transit:all" aria-label="Bus stops — highlight on map"><span class="transitdot"></span><span>Bus stops — BC Transit</span></button>
       
       
       
       
-      <button type="button" class="keyrow" data-show="hl-all" data-spots="hl-ldcu,hl-wild-poppy,hl-coastal-trucking,hl-library,hl-sharkare,hl-aggie-hall" aria-label="Animated Highlights — show on map"><span class="chip hl">★</span><span>Animated Highlights – 6 displays</span></button>
-      <button type="button" class="keyrow" data-show="sp-all" data-spots="st-ldcu,hl-ldcu,hl-coastal-trucking,st-country-grocer,st-pharmasave,st-shar-kare,hl-sharkare,wild-poppy,hl-wild-poppy,cibc-3,pharmasave-s2,st-oconnor,st-islander,st-kinsmen,royal-bank,st-left-coast,st-coastal" aria-label="Festival Sponsors — show on map"><span class="chip sp">◆</span><span>Sponsors</span></button>
+      <button type="button" class="keyrow" data-fkey="anim" data-show="hl-all" data-spots="hl-ldcu,hl-wild-poppy,hl-coastal-trucking,hl-library,hl-sharkare,hl-aggie-hall" aria-label="Animated Highlights — show on map"><span class="chip hl">★</span><span>Animated Highlights – 6 displays</span></button>
+      <button type="button" class="keyrow" data-fkey="spon" data-show="sp-all" data-spots="st-ldcu,hl-ldcu,hl-coastal-trucking,st-country-grocer,st-pharmasave,st-shar-kare,hl-sharkare,wild-poppy,hl-wild-poppy,cibc-3,pharmasave-s2,st-oconnor,st-islander,st-kinsmen,royal-bank,st-left-coast,st-coastal" aria-label="Festival Sponsors — show on map"><span class="chip sp">◆</span><span>Sponsors</span></button>
     </div>
     
     <div class="vbanner">RESTAURANTS &amp; CAFÉS</div>
@@ -868,19 +868,7 @@ const VDATA = {"buildings": {"type": "FeatureCollection", "features": [{"type": 
   }
   function applyFilter(f){
     window.__mapFilter = f;
-    function highlight(ids){
-    document.getElementById('mapbox').scrollIntoView({behavior:'smooth', block:'center'});
-    const set = new Set(ids);
-    document.querySelectorAll('.vspot').forEach(el => { if (set.has(el.dataset.id)) el.classList.add('match'); });
-    setTimeout(() => document.querySelectorAll('.spot.match').forEach(x => x.classList.remove('match')), 4200);
-  }
-  const shopBtn = document.getElementById('keyrow-shop');
-  if (shopBtn) shopBtn.addEventListener('click', () =>
-    highlight([...document.querySelectorAll('.vspot')].filter(e => e.dataset.kind === 'store' && !SVC.has(e.dataset.id)).map(e => e.dataset.id)));
-  const svcBtn = document.getElementById('keyrow-svc');
-  if (svcBtn) svcBtn.addEventListener('click', () =>
-    highlight([...document.querySelectorAll('.vspot')].filter(e => SVC.has(e.dataset.id)).map(e => e.dataset.id)));
-  document.querySelectorAll('#mapfilters button').forEach(b => b.classList.toggle('on', b.dataset.f === f));
+    document.querySelectorAll('#mapfilters button').forEach(b => b.classList.toggle('on', b.dataset.f === f));
     document.querySelectorAll('.vspot').forEach(el => {
       el.style.display = inGroup(f, el.dataset.kind, el.dataset.id) ? '' : 'none';
     });
@@ -892,6 +880,8 @@ const VDATA = {"buildings": {"type": "FeatureCollection", "features": [{"type": 
   // Sam's rule: picking a place from a list, the Map Key or search first
   // resets the filter to All, then the page's own fly-to/popup runs.
   document.addEventListener('click', e => {
+    const kr = e.target.closest('[data-fkey]');
+    if (kr) { applyFilter(kr.dataset.fkey); e.stopPropagation(); return; }
     if (e.target.closest('.vrow, .keyrow, .info-block, #searchresults button')) applyFilter('all');
   }, true);
 })();
