@@ -877,6 +877,13 @@ const VDATA = {"buildings": {"type": "FeatureCollection", "features": [{"type": 
   document.querySelectorAll('.vspot').forEach(el => { if (SVC.has(el.dataset.id)) el.classList.add('spot-svc'); });
   document.querySelectorAll('#mapfilters button').forEach(b =>
     b.addEventListener('click', () => applyFilter(b.dataset.f)));
+  // The search chips (All / Restaurants / Highlights / Sponsors beside the search
+  // box) only HIGHLIGHTED pins in the original design — they never hid the rest.
+  // On mobile they are the first filter-looking controls a visitor meets, so wire
+  // them to the real filter as well (their own highlight pulse still runs).
+  const CHIPMAP = {all: 'all', blue: 'food', highlight: 'anim', sponsor: 'spon'};
+  document.querySelectorAll('.chipbtn').forEach(b =>
+    b.addEventListener('click', () => { const f = CHIPMAP[b.dataset.filter]; if (f) applyFilter(f); }));
   // Sam's rule: picking a place from a list, the Map Key or search first
   // resets the filter to All, then the page's own fly-to/popup runs.
   document.addEventListener('click', e => {
