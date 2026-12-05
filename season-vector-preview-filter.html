@@ -856,7 +856,7 @@ const VDATA = {"buildings": {"type": "FeatureCollection", "features": [{"type": 
 <script>
 (function(){
   const FOOD = ["cibc-1", "below-roberts", "city-hall", "bayview-brewing", "casa-riva", "dragon-city", "royal-bank", "pharmasave-nw", "cibc-4", "jas-cafe", "kaede-sushi", "cibc-3", "legion", "pharmasave-s2", "spice-hut", "sportsman-pub", "subway", "sushi-kura", "cafe-49th", "phoenix", "pharmasave-s1", "tim-hortons", "wild-poppy", "cibc-2"], GOLD = ["st-ldcu", "hl-ldcu", "hl-coastal-trucking", "st-kinsmen", "st-coastal", "sp-washrooms", "st-country-grocer", "st-pharmasave", "st-oconnor", "st-islander", "st-shar-kare", "hl-sharkare", "wild-poppy", "hl-wild-poppy", "cibc-3", "pharmasave-s2", "royal-bank", "st-left-coast"];
-  const SVC = new Set(["st-ldcu", "st-cibc", "st-pharmasave", "st-whole-health", "st-shell", "st-gas", "st-kinsmen", "st-coastal", "st-chamber", "st-oconnor", "st-temperance", "st-islander", "st-royal-bank", "cibc-1", "cibc-2", "cibc-3", "cibc-4", "royal-bank", "pharmasave-nw", "pharmasave-s1", "pharmasave-s2", "city-hall"]);
+  const SVC = new Set(["st-ldcu", "st-cibc", "st-pharmasave", "st-whole-health", "st-shell", "st-gas", "st-kinsmen", "st-coastal", "st-chamber", "st-oconnor", "st-temperance", "st-islander", "st-royal-bank"]);
   function inGroup(f, kind, id){
     if (f === 'all') return true;
     if (f === 'food') return kind === 'blue' && FOOD.includes(id);
