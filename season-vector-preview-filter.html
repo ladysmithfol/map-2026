@@ -308,6 +308,35 @@ footer{text-align:center;font-size:12.5px;color:#666;margin-top:6px}
 .spot-info.spot-gold{background:radial-gradient(circle, rgba(217,164,4,.40) 0 52%, rgba(217,164,4,0) 53%)}
 .vecroot{width:0;height:0}
 </style>
+
+<style>
+.mapfilters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.mapfilters button{border:2px solid #1E3A5F;background:#fff;color:#1E3A5F;font:inherit;font-weight:700;font-size:13.5px;padding:6px 13px;border-radius:999px;cursor:pointer}
+.mapfilters button[data-f="food"]{border-color:#EE0000;color:#EE0000}
+.mapfilters button[data-f="shop"]{border-color:#2F80ED;color:#2F80ED}
+.mapfilters button[data-f="svc"]{border-color:#189A2C;color:#189A2C}
+.mapfilters button[data-f="anim"]{border-color:#D9A404;color:#8a6700}
+.mapfilters button[data-f="spon"]{border-color:#B8860B;color:#B8860B}
+.mapfilters button.on[data-f="all"]{background:#1E3A5F;color:#fff}
+.mapfilters button.on[data-f="food"]{background:#EE0000;color:#fff}
+.mapfilters button.on[data-f="shop"]{background:#2F80ED;color:#fff}
+.mapfilters button.on[data-f="svc"]{background:#189A2C;color:#fff}
+.mapfilters button.on[data-f="anim"]{background:#E8A317;color:#1E252D}
+.mapfilters button.on[data-f="spon"]{background:#B8860B;color:#fff}
+.vspot.spot-svc::before{background-color:#189A2C}
+/* Sam's sizing rules (Dec 4): on desktop the map stretches to match the side
+   columns; on mobile it never exceeds the phone's screen height. The static
+   placeholder image used to dictate the box height — take it out of flow. */
+#mapbox img.map{position:absolute;left:0;top:0;width:100%;height:100%}
+.cols{align-items:stretch}
+.mapcol{display:flex;flex-direction:column}
+#mapbox{flex:1 1 auto;min-height:480px}
+@media (max-width:900px){
+  #mapbox{flex:none;min-height:0;height:calc(100vh - 64px);height:calc(100dvh - 64px)}
+}
+.spot-blue.spot-gold::before{background-color:#D9A404}
+.spot-store.spot-gold::before{background-color:#D9A404}
+</style>
 </head>
 <body>
 <div style="background:#ce1405;color:#fff;text-align:center;font-weight:700;padding:8px;font-size:14px">FILTER PREVIEW — test version, not the live map</div>
@@ -833,25 +862,6 @@ const VDATA = {"buildings": {"type": "FeatureCollection", "features": [{"type": 
   window.__vecmap = map;
 })();
 </script>
-
-<style>
-.mapfilters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
-.mapfilters button{border:2px solid #1E3A5F;background:#fff;color:#1E3A5F;font:inherit;font-weight:700;font-size:13.5px;padding:6px 13px;border-radius:999px;cursor:pointer}
-.mapfilters button[data-f="food"]{border-color:#EE0000;color:#EE0000}
-.mapfilters button[data-f="shop"]{border-color:#2F80ED;color:#2F80ED}
-.mapfilters button[data-f="svc"]{border-color:#189A2C;color:#189A2C}
-.mapfilters button[data-f="anim"]{border-color:#D9A404;color:#8a6700}
-.mapfilters button[data-f="spon"]{border-color:#B8860B;color:#B8860B}
-.mapfilters button.on[data-f="all"]{background:#1E3A5F;color:#fff}
-.mapfilters button.on[data-f="food"]{background:#EE0000;color:#fff}
-.mapfilters button.on[data-f="shop"]{background:#2F80ED;color:#fff}
-.mapfilters button.on[data-f="svc"]{background:#189A2C;color:#fff}
-.mapfilters button.on[data-f="anim"]{background:#E8A317;color:#1E252D}
-.mapfilters button.on[data-f="spon"]{background:#B8860B;color:#fff}
-.vspot.spot-svc::before{background-color:#189A2C}
-.spot-blue.spot-gold::before{background-color:#D9A404}
-.spot-store.spot-gold::before{background-color:#D9A404}
-</style>
 
 <script>
 (function(){
